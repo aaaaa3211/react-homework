@@ -1,4 +1,4 @@
-import { useState } from "react";
+
 import { Header } from "./components/Header";
 import { Sidebar } from "./components/Sidebar";
 import { Main } from "./components/Main";
@@ -19,12 +19,12 @@ const products: ProductItem[] = [
 ];
 
 export function App() {
-  const [isLoggedIn, setLoggedIn] = useState(true);
+  const isLoggedIn = true;
   const user: UserProfile = { username: "Тимур", isLoggedIn, isOnline: isLoggedIn };
 
   return (
     <>
-      <Header menuItems={menuItems} user={user} onToggle={() => setLoggedIn(!isLoggedIn)} />
+      <Header menuItems={menuItems} user={user} />
       <div className="layout">
         <Sidebar user={user} message={isLoggedIn ? "Ти увійшов у демонстраційний профіль." : undefined} />
         <Main products={products} />

@@ -5,7 +5,7 @@ import { Section } from "./Section";
 type Props = { user: UserProfile; message?: string };
 
 export function Sidebar({ user, message }: Props) {
-  const { role = "user" } = user;
+
 
   return (
     <aside>
@@ -13,7 +13,7 @@ export function Sidebar({ user, message }: Props) {
         <span className={`status status--${user.isOnline ? "online" : "offline"}`}>
           {user.isOnline ? "Онлайн" : "Офлайн"}
         </span>
-        <p>{user.isLoggedIn && role !== "guest" ? "Користувач" : "Гість"}</p>
+
         <Alert type="info" message={message} />
       </Section>
     </aside>

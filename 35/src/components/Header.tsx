@@ -1,8 +1,8 @@
 import type { MenuItem, UserProfile } from "../types";
 
-type Props = { menuItems: MenuItem[]; user: UserProfile; onToggle: () => void };
+type Props = { menuItems: MenuItem[]; user: UserProfile };
 
-export function Header({ menuItems, user, onToggle }: Props) {
+export function Header({ menuItems, user }: Props) {
   return (
     <header>
       <a className="logo" href="#home">Стежка</a>
@@ -10,8 +10,8 @@ export function Header({ menuItems, user, onToggle }: Props) {
         {menuItems.map((item) => <a key={item.id} href={item.link}>{item.label}</a>)}
       </nav>
       <div className="account">
-        {user.isLoggedIn ? <><span>Вітаємо, {user.username}!</span><button onClick={onToggle}>Вийти</button></>
-          : <button onClick={onToggle}>Увійти</button>}
+        {user.isLoggedIn ? <><span>Вітаємо, {user.username}!</span><button type="button">Вийти</button></>
+          : <button type="button">Увійти</button>}
       </div>
     </header>
   );

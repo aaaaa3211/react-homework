@@ -1,5 +1,5 @@
 export type AlertType = "info" | "success" | "warning";
-export type UserRole = "admin" | "user" | "guest";
+
 
 export interface MenuItem {
   id: string;
@@ -21,5 +21,5 @@ export interface UserProfile {
   username: string;
   isLoggedIn: boolean;
   isOnline: boolean;
-  role?: UserRole;
+
 }
